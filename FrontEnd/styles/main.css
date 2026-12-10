@@ -159,3 +159,104 @@ img {
     padding: 4px 10px;
     cursor: pointer;
 }
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    background: #eef0f4;
+    color: var(--text);
+}
+
+.btn:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    background: white;
+    border-color: var(--border);
+}
+
+.btn-exchange {
+    background: #f3f0ff;
+    color: var(--exchange);
+    border-color: #d0bfff;
+}
+
+.btn-free {
+    background: #ebfbee;
+    color: var(--free);
+    border-color: #b2f2bb;
+}
+
+.btn-danger {
+    background: #fff5f5;
+    color: #e03131;
+    border-color: #ffc9c9;
+}
+
+.btn-small {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.error {
+    color: #e03131;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.success {
+    color: var(--free);
+    font-size: 14px;
+    margin: 8px 0;
+}
