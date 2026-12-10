@@ -3,103 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduMarket – Materiale mësimore për studentë</title>
-    <link rel="icon" href="img/favicon.svg">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/pages.css">
+    <title>Ballina - EduMarket</title>
+    <link rel="icon" href="../photo/icona.png" type="image/png">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../js/common.js" defer></script>
+    <script src="../js/home.js" defer></script>
 </head>
 <body>
-    <header class="site-header"></header>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo"><img src="../photo/icona.png" alt="" class="logo-icon"> EduMarket</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Hap menunë">&#9776;</button>
+
+            <div class="nav-menu" id="navMenu">
+                <nav class="nav-links">
+                    <a href="home.html" class="active">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html">Rreth Nesh</a>
+                    <a href="contact.html">Kontakti</a>
+                </nav>
+
+                <div class="nav-right">
+                    <form class="nav-search" action="materials.html">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" name="search" placeholder="Kërko libra, skripta..." aria-label="Kërko">
+                    </form>
+                    <a href="cart.html" class="icon-btn" title="Shporta" aria-label="Shporta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="badge-count" id="cartCount" hidden>0</span></a>
+                    <div id="userArea"></div>
+                    <a href="publish.html" class="btn btn-primary"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Publiko Material</a>
+                </div>
+            </div>
+        </div>
+    </header>
 
     <main>
-        <section class="hero">
-            <div class="container hero-inner">
-                <div>
-                    <span class="hero-badge">Platforma e studentëve të Kosovës</span>
-                    <h1 class="hero-title">Libra dhe materiale mësimore që s’të duhen më, <span class="gradient-text">tek ata që i kërkojnë</span></h1>
-                    <p class="hero-lead">Shit, dhuro ose shkëmbe libra, skripta dhe shënime me studentët e tjerë. Kurseni kohë dhe para.</p>
+        <div class="container">
 
-                    <form class="hero-search" action="materialet.html">
-                        <label class="hero-field hero-field--grow">Çfarë po kërkon?
-                            <input name="q" type="search" placeholder="Titulli, lënda…">
-                        </label>
-                        <label class="hero-field">Lloji
-                            <select name="tipi">
-                                <option value="">Të gjitha</option>
-                                <option value="shitje">Shitje</option>
-                                <option value="shkembim">Shkëmbim</option>
-                                <option value="falas">Falas</option>
+            <section class="hero">
+                <div>
+                    <h1>Libra dhe materiale mësimore që s'të duhen më, <span class="gradient-text">tek ata që i kërkojnë</span></h1>
+                    <p class="muted">Platforma e studentëve në Kosovë për shitblerje, shkëmbim dhe dhurim të materialeve akademike.</p>
+
+                    <form class="hero-search" action="materials.html">
+                        <div class="hero-field hero-field-grow">
+                            <label for="heroSearch">Çfarë po kërkon?</label>
+                            <input type="text" id="heroSearch" name="search" placeholder="Titulli, lënda, autori...">
+                        </div>
+                        <div class="hero-field">
+                            <label for="heroUniversity">Universiteti</label>
+                            <select name="university" id="heroUniversity">
+                                <option value="">Të gjitha universitetet</option>
                             </select>
-                        </label>
-                        <button class="btn btn--primary" type="submit"><i data-icon="search"></i> Kërko</button>
+                        </div>
+                        <div class="hero-field">
+                            <label for="heroType">Lloji</label>
+                            <select name="type" id="heroType">
+                                <option value="">Çdo lloj</option>
+                                <option value="sale">Shitje</option>
+                                <option value="exchange">Shkëmbim</option>
+                                <option value="free">Falas</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Kërko</button>
                     </form>
 
-                    <ul class="hero-stats">
-                        <li><span class="stat-icon"><i data-icon="book"></i></span><div><strong id="stat-active">0</strong>Shpallje aktive</div></li>
-                        <li><span class="stat-icon"><i data-icon="repeat"></i></span><div><strong id="stat-done">0</strong>Materiale që gjetën pronar</div></li>
-                        <li><span class="stat-icon"><i data-icon="user"></i></span><div><strong id="stat-users">0</strong>Studentë</div></li>
-                    </ul>
+                    <div class="stats">
+                        <div>
+                            <span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+                            <div><strong id="statListings">0</strong><span class="muted">Materiale aktive</span></div>
+                        </div>
+                        <div>
+                            <span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                            <div><strong id="statStudents">0</strong><span class="muted">Studentë</span></div>
+                        </div>
+                        <div>
+                            <span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+                            <div><strong id="statUniversities">0</strong><span class="muted">Universitete</span></div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="hero-books" aria-hidden="true">
-                    <div class="book-cover book-cover--k2"><span class="cover-title">Kontabiliteti Financiar</span><span class="cover-meta">AAB</span></div>
-                    <div class="book-cover book-cover--k1"><span class="cover-title">Algoritmet &amp; Strukturat e të Dhënave</span><span class="cover-meta">UBT</span></div>
-                    <div class="book-cover book-cover--k3"><span class="cover-title">Anatomia</span><span class="cover-meta">UP</span></div>
+                <div class="hero-image">
+                    <img src="../photo/Libra.png" alt="Libra">
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="section container">
-            <h2 class="section-title">Tri mënyrat për të vepruar</h2>
-            <div class="grid grid--3">
-                <article class="panel feature feature--sale">
-                    <span class="feature-icon"><i data-icon="tag"></i></span>
-                    <h3>Shitje</h3>
-                    <p>Shit materialet që nuk të duhen me çmim të arsyeshëm.</p>
-                    <a class="btn btn--sale" href="materialet.html?tipi=shitje">Shiko materialet në shitje</a>
-                </article>
-                <article class="panel feature feature--free">
-                    <span class="feature-icon"><i data-icon="gift"></i></span>
-                    <h3>Falas</h3>
-                    <p>Dhuro materialet që s’i përdor më dhe ndihmo kolegët.</p>
-                    <a class="btn btn--free" href="materialet.html?tipi=falas">Shiko materialet falas</a>
-                </article>
-                <article class="panel feature feature--swap">
-                    <span class="feature-icon"><i data-icon="repeat"></i></span>
-                    <h3>Shkëmbim</h3>
-                    <p>Ndërro një material me një tjetër që të duhet këtë semestër.</p>
-                    <a class="btn btn--swap" href="materialet.html?tipi=shkembim">Shiko për shkëmbim</a>
-                </article>
-            </div>
-        </section>
+            <section class="section">
+                <h2>Tri mënyrat për të vepruar</h2>
+                <div class="three-cols">
+                    <div class="box feature-card">
+                        <span class="feature-icon feature-sale"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>
+                        <h3>Shitje</h3>
+                        <p class="muted">Shit materialet që nuk të duhen me çmim të arsyeshëm për studentët.</p>
+                        <a href="materials.html?type=sale" class="btn btn-primary btn-block">Shiko materialet në shitje</a>
+                    </div>
+                    <div class="box feature-card">
+                        <span class="feature-icon feature-free"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+                        <h3>Falas / Dhuro</h3>
+                        <p class="muted">Dhuro materiale që u bëjnë më shumë punë kolegëve të tu.</p>
+                        <a href="materials.html?type=free" class="btn btn-free-solid btn-block">Shiko materialet falas</a>
+                    </div>
+                    <div class="box feature-card">
+                        <span class="feature-icon feature-exchange"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+                        <h3>Shkëmbim</h3>
+                        <p class="muted">Ndërro librin tënd me një material që të duhet këtë semestër.</p>
+                        <a href="materials.html?type=exchange" class="btn btn-exchange-solid btn-block">Shiko për shkëmbim</a>
+                    </div>
+                </div>
+            </section>
 
-        <section class="section container">
-            <h2 class="section-title">Kategoritë</h2>
-            <ul class="category-grid" id="categories"></ul>
-        </section>
+            <section class="section">
+                <h2>Kategoritë</h2>
+                <div class="categories" id="categoryList"></div>
+            </section>
 
-        <section class="section container">
-            <div class="section-head">
-                <h2 class="section-title">Të publikuara së fundi</h2>
-                <a class="link" href="materialet.html">Shiko të gjitha →</a>
-            </div>
-            <div class="listings" id="latest"></div>
-        </section>
+            <section class="section">
+                <h2>Materialet më të reja</h2>
+                <div class="grid" id="latestListings">
+                    <p class="empty">Duke u ngarkuar...</p>
+                </div>
+            </section>
 
-        <section class="section section--alt">
-            <div class="container">
-                <h2 class="section-title text-center">Si funksionon?</h2>
-                <ol class="steps">
-                    <li class="step"><span class="step-icon"><i data-icon="user"></i></span><h3>Krijo llogari</h3><p>Regjistrohu falas dhe zgjidh universitetin.</p></li>
-                    <li class="step"><span class="step-icon"><i data-icon="upload"></i></span><h3>Publiko materialin</h3><p>Zgjidh: shitje, shkëmbim apo dhurim.</p></li>
-                    <li class="step"><span class="step-icon"><i data-icon="message"></i></span><h3>Bisedo</h3><p>Merru vesh me kolegët përmes mesazheve.</p></li>
-                    <li class="step"><span class="step-icon"><i data-icon="pin"></i></span><h3>Takohu në kampus</h3><p>Dorëzimi bëhet në kampus, pa kosto dërgese.</p></li>
+            <section class="section how-section">
+                <h2 class="text-center">Si funksionon EduMarket?</h2>
+                <ol class="how-steps">
+                    <li class="how-step">
+                        <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                        <h3>Krijo llogari</h3>
+                        <p>Regjistrohu falas me email-in tënd dhe zgjidh universitetin ku studion.</p>
+                    </li>
+                    <li class="how-step">
+                        <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+                        <h3>Publiko materialin</h3>
+                        <p>Shto foto, gjendjen dhe zgjidh: shitje, shkëmbim apo dhurim.</p>
+                    </li>
+                    <li class="how-step">
+                        <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                        <h3>Bisedo me kolegët</h3>
+                        <p>Merr porosi ose kërkesa dhe merru vesh përmes mesazheve.</p>
+                    </li>
+                    <li class="how-step">
+                        <span class="step-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                        <h3>Takohu në kampus</h3>
+                        <p>Dorëzimi bëhet fizikisht në kampus ose bibliotekë – pa kosto dërgese.</p>
+                    </li>
                 </ol>
-            </div>
-        </section>
+            </section>
+
+            <section class="section">
+                <div class="cta">
+                    <div>
+                        <h2>Ke libra që s’të duhen më?</h2>
+                        <p>Publiko materialin për më pak se 2 minuta dhe ndihmo një kolege apo koleg.</p>
+                    </div>
+                    <a href="publish.html" class="btn cta-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Publiko Material</a>
+                </div>
+            </section>
+
+        </div>
     </main>
 
-    <footer class="site-footer"></footer>
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div>
+                    <h4>EduMarket</h4>
+                    <p>Platformë studentore për shitjen, shkëmbimin dhe dhurimin e materialeve mësimore në Kosovë.</p>
+                </div>
+                <div>
+                    <h4>Faqet</h4>
+                    <a href="home.html">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html">Rreth Nesh</a>
+                </div>
+                <div>
+                    <h4>Llogaria</h4>
+                    <a href="profile.html">Profili im</a>
+                    <a href="messages.html">Mesazhet</a>
+                    <a href="cart.html">Shporta</a>
+                </div>
+                <div>
+                    <h4>Kontakti</h4>
+                    <a href="contact.html">Na kontaktoni</a>
+                    <p>info@edumarket.com</p>
+                    <p>Prishtinë, Kosovë</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 EduMarket. Projekt për lëndën Dizajni i Sistemit të Softuerit.</p>
+        </div>
+    </footer>
+
 </body>
 </html>
