@@ -3,163 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Keni pyetje apo sugjerime? Na shkruani dhe do t'ju përgjigjemi sa më shpejt.">
-    <title>Na Kontakto – EduMarket</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+    <title>Kontakti - EduMarket</title>
+    <link rel="icon" href="../photo/icona.png" type="image/png">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../js/common.js" defer></script>
+    <script src="../js/contact.js" defer></script>
 </head>
-<body class="page-contact">
+<body>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <div class="brand">
-                <span>EduMarket</span>
+    <header class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo"><img src="../photo/icona.png" alt="" class="logo-icon"> EduMarket</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Hap menunë">&#9776;</button>
+
+            <div class="nav-menu" id="navMenu">
+                <nav class="nav-links">
+                    <a href="home.html">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html">Rreth Nesh</a>
+                    <a href="contact.html" class="active">Kontakti</a>
+                </nav>
+
+                <div class="nav-right">
+                    <form class="nav-search" action="materials.html">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" name="search" placeholder="Kërko libra, skripta..." aria-label="Kërko">
+                    </form>
+                    <a href="cart.html" class="icon-btn" title="Shporta" aria-label="Shporta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="badge-count" id="cartCount" hidden>0</span></a>
+                    <div id="userArea"></div>
+                    <a href="publish.html" class="btn btn-primary"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Publiko Material</a>
+                </div>
             </div>
         </div>
     </header>
 
-    <main id="main">
+    <main>
         <div class="container">
-            <header class="page-header">
-                <h1 class="page-title">Na Kontakto</h1>
-                <p class="page-subtitle">Keni pyetje, sugjerime apo keni hasur në ndonjë problem? Na shkruani dhe do t’ju përgjigjemi sa më shpejt.</p>
-            </header>
+            <h1 class="page-title">Na Kontaktoni</h1>
+            <p class="page-subtitle">Keni pyetje, sugjerime apo keni hasur në ndonjë problem? Na shkruani dhe do t'ju përgjigjemi sa më shpejt.</p>
 
-            <div class="layout-aside">
-                <section class="panel" aria-labelledby="contact-form-title">
-                    <h2 id="contact-form-title" class="visually-hidden">Formulari i kontaktit</h2>
-                    <form class="form panel-body" id="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" for="emri">Emri dhe Mbiemri <span class="required">*</span></label>
-                                <input class="form-control" id="emri" name="emri" type="text" autocomplete="name" placeholder="p.sh. Art Hasi">
-                                <p class="form-error" id="emri-error"></p>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="email">Email Adresa <span class="required">*</span></label>
-                                <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="p.sh. art.hasi@student.ubt-uni.net">
-                                <p class="form-error" id="email-error"></p>
-                            </div>
-                        </div>
+            <div class="two-cols">
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" for="universiteti">Universiteti <span class="optional">(opsionale)</span></label>
-                                <select class="form-control" id="universiteti" name="universiteti">
-                                    <option value="">— Zgjidh universitetin —</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="arsyeja">Arsyeja e kontaktit <span class="required">*</span></label>
-                                <select class="form-control" id="arsyeja" name="arsyeja">
-                                    <option value="">— Zgjidh arsyen —</option>
-                                    <option>Raportim problemi / Ndihmë teknike</option>
-                                    <option>Sugjerim për platformën</option>
-                                    <option>Pyetje rreth llogarisë</option>
-                                    <option>Raportim i një shpalljeje</option>
-                                    <option>Tjetër</option>
-                                </select>
-                                <p class="form-error" id="arsyeja-error"></p>
-                            </div>
-                        </div>
+                <form class="box" id="contactForm" novalidate>
+                    <p class="note" id="loginNote" hidden>Për të dërguar mesazh duhet të jeni të kyçur. <a href="Login.html">Kyçuni këtu</a></p>
+                    <br id="loginNoteSpace" hidden>
 
+                    <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="mesazhi">Mesazhi juaj <span class="required">*</span></label>
-                            <textarea class="form-control" id="mesazhi" name="mesazhi" rows="6" maxlength="1000" placeholder="Shkruani mesazhin tuaj këtu me detaje…"></textarea>
-                            <p class="form-hint"><span id="mesazhi-count">0</span>/1000 karaktere · minimumi 20</p>
-                            <p class="form-error" id="mesazhi-error"></p>
+                            <label for="fullName">Emri dhe mbiemri</label>
+                            <input type="text" id="fullName" placeholder="p.sh. Art Hasi" readonly>
                         </div>
-
                         <div class="form-group">
-                            <label class="check">
-                                <input type="checkbox" id="pajtim" name="pajtim">
-                                Pajtohem që të dhënat e mia të përdoren vetëm për t’iu përgjigjur këtij mesazhi.
-                            </label>
-                            <p class="form-error" id="pajtim-error"></p>
+                            <label for="email">Email adresa</label>
+                            <input type="email" id="email" placeholder="p.sh. art@student.com" readonly>
                         </div>
+                    </div>
 
-                        <div id="form-alert"></div>
+                    <div class="form-group">
+                        <label for="reason">Arsyeja e kontaktit</label>
+                        <select id="reason">
+                            <option>Raportim problemi / Ndihmë teknike</option>
+                            <option>Sugjerim për platformën</option>
+                            <option>Pyetje rreth llogarisë</option>
+                            <option>Raporto shpallje</option>
+                            <option>Tjetër</option>
+                        </select>
+                    </div>
 
-                        <button class="btn btn--primary btn--lg btn--block" type="submit">
-                            Dërgo Mesazhin
-                        </button>
-                    </form>
-                </section>
+                    <div class="form-group">
+                        <label for="content">Mesazhi juaj</label>
+                        <textarea id="content" rows="5" placeholder="Shkruani mesazhin tuaj këtu me detaje..." required></textarea>
+                        <span class="field-error" id="error-content"></span>
+                    </div>
 
-                <div class="contact-aside">
-                    <section class="panel" aria-labelledby="details-title">
-                        <div class="panel-head"><h2 id="details-title">Detajet e Kontaktit</h2></div>
-                        <address class="panel-body contact-list">
-                            <div class="contact-item">
-                                <div>
-                                    <strong>Email</strong>
-                                    <a href="mailto:info@edumarket.example">info@edumarket.example</a>
-                                </div>
-                            </div>
-                            <div class="contact-item">
-                                <div>
-                                    <strong>Lokacioni</strong>
-                                    <span>Kampusi i UBT, Prishtinë, Kosovë</span>
-                                </div>
-                            </div>
-                            <div class="contact-item">
-                                <div>
-                                    <strong>Orari i Suportit</strong>
-                                    <span>E Hënë – E Premte: 09:00 – 17:00</span>
-                                </div>
-                            </div>
-                        </address>
-                    </section>
+                    <p class="error" id="errorMessage"></p>
+                    <p class="success" id="successMessage"></p>
 
-                    <section class="panel" id="faq" aria-labelledby="faq-title">
-                        <div class="panel-head"><h2 id="faq-title">Pyetjet e Shpeshta (FAQ)</h2></div>
-                        <div class="panel-body faq">
-                            <details open>
-                                <summary>A është EduMarket falas për të gjithë studentët?</summary>
-                                <p>Po, regjistrimi, publikimi i shpalljeve dhe shkëmbimi janë 100% falas për studentët.</p>
-                            </details>
-                            <details>
-                                <summary>Si bëhet shkëmbimi apo pagesa e librit?</summary>
-                                <p>Studentët takohen fizikisht në kampus ose në bibliotekë për dorëzimin e librit. Pagesa bëhet në dorë gjatë takimit.</p>
-                            </details>
-                            <details>
-                                <summary>Sa materiale mund të publikoj?</summary>
-                                <p>Nuk ka kufi. Çdo material mund të publikohet si shitje, shkëmbim ose dhurim falas.</p>
-                            </details>
-                            <details>
-                                <summary>Si mund të raportoj një shpallje të papërshtatshme?</summary>
-                                <p>Zgjidhni “Raportim i një shpalljeje” në formularin e kontaktit dhe vendosni linkun e shpalljes në mesazh.</p>
-                            </details>
-                        </div>
-                    </section>
-                </div>
+                    <button type="submit" class="btn btn-primary btn-block">Dërgo mesazhin</button>
+                </form>
+
+                <aside class="side">
+                    <div class="box contact-info">
+                        <h3>Detajet e kontaktit</h3>
+                        <br>
+                        <p><strong>Email</strong><br>info@edumarket.com</p>
+                        <p><strong>Lokacioni</strong><br>Prishtinë, Kosovë</p>
+                        <p><strong>Orari i suportit</strong><br>E Hënë - E Premte: 09:00 - 17:00</p>
+                    </div>
+
+                    <div class="box faq">
+                        <h3>Pyetjet e shpeshta</h3>
+                        <details>
+                            <summary>A është EduMarket falas?</summary>
+                            <p>Po, regjistrimi, publikimi i shpalljeve dhe shkëmbimi janë falas për studentët.</p>
+                        </details>
+                        <details>
+                            <summary>Si bëhet pagesa apo shkëmbimi?</summary>
+                            <p>Studentët takohen fizikisht në kampus dhe aty bëhet pagesa ose dorëzimi i materialit.</p>
+                        </details>
+                        <details>
+                            <summary>Si mund të raportoj një shpallje?</summary>
+                            <p>Zgjidhni "Raporto shpallje" në formular dhe shkruani titullin e shpalljes.</p>
+                        </details>
+                    </div>
+                </aside>
+
             </div>
         </div>
     </main>
 
-    <footer class="site-footer">
+    <footer>
         <div class="container">
-            <div class="footer-grid">
-                <section>
-                    <h2>EduMarket</h2>
-                    <p>Platforma studentore për shitjen, dhurimin dhe shkëmbimin e materialeve mësimore në Kosovë.</p>
-                </section>
-
-                <section>
-                    <h2>Kontakti</h2>
-                    <address>
-                        <ul class="footer-links">
-                            <li><a href="mailto:info@edumarket.example">info@edumarket.example</a></li>
-                            <li>Prishtinë, Kosovë</li>
-                            <li>E Hënë – E Premte, 09:00 – 17:00</li>
-                        </ul>
-                    </address>
-                </section>
+            <div class="footer-cols">
+                <div>
+                    <h4>EduMarket</h4>
+                    <p>Platformë studentore për shitjen, shkëmbimin dhe dhurimin e materialeve mësimore në Kosovë.</p>
+                </div>
+                <div>
+                    <h4>Faqet</h4>
+                    <a href="home.html">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html">Rreth Nesh</a>
+                </div>
+                <div>
+                    <h4>Llogaria</h4>
+                    <a href="profile.html">Profili im</a>
+                    <a href="messages.html">Mesazhet</a>
+                    <a href="cart.html">Shporta</a>
+                </div>
+                <div>
+                    <h4>Kontakti</h4>
+                    <a href="contact.html">Na kontaktoni</a>
+                    <p>info@edumarket.com</p>
+                    <p>Prishtinë, Kosovë</p>
+                </div>
             </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 EduMarket. Projekt për lëndën Dizajni i Sistemit të Softuerit, UBT.</p>
-            </div>
+            <p class="copyright">&copy; 2026 EduMarket. Projekt për lëndën Dizajni i Sistemit të Softuerit.</p>
         </div>
     </footer>
 
