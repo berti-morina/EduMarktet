@@ -27,7 +27,6 @@
     --header-height: 68px;
 }
 
-
 *,
 *::before,
 *::after {
@@ -44,3 +43,5 @@ body {
     color: var(--text);
     background: var(--bg);
 }
+
+
