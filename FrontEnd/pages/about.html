@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rreth Nesh - EduMarket</title>
+    <link rel="icon" href="../photo/icona.png" type="image/png">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../js/common.js" defer></script>
+    <script src="../js/about.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo"><img src="../photo/icona.png" alt="" class="logo-icon"> EduMarket</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Hap menunë">&#9776;</button>
+
+            <div class="nav-menu" id="navMenu">
+                <nav class="nav-links">
+                    <a href="home.html">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html" class="active">Rreth Nesh</a>
+                    <a href="contact.html">Kontakti</a>
+                </nav>
+
+                <div class="nav-right">
+                    <form class="nav-search" action="materials.html">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" name="search" placeholder="Kërko libra, skripta..." aria-label="Kërko">
+                    </form>
+                    <a href="cart.html" class="icon-btn" title="Shporta" aria-label="Shporta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="badge-count" id="cartCount" hidden>0</span></a>
+                    <div id="userArea"></div>
+                    <a href="publish.html" class="btn btn-primary"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Publiko Material</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title" style="text-align: center;">Rreth EduMarket</h1>
+            <p class="page-subtitle" style="text-align: center;">Platforma studentore për ripërdorimin, shkëmbimin dhe përballueshmërinë e materialeve mësimore në Kosovë.</p>
+
+            <section class="box about-text">
+                <h2>Misioni dhe vizioni ynë</h2>
+                <br>
+                <p>EduMarket lindi nga një problem që e kemi pasur të gjithë: librat dhe skriptat janë të shtrenjta, ndërsa pas përfundimit të semestrit mbeten në raft pa u përdorur.</p>
+                <p>Qëllimi ynë është që materialet mësimore të kalojnë nga një student te tjetri, qoftë përmes shitjes me çmim të ulët, shkëmbimit apo dhurimit.</p>
+                <p>Platforma është e hapur për studentët e të gjitha universiteteve në Kosovë (UP, UBT, AAB, Riinvest etj.).</p>
+            </section>
+
+            <section class="section">
+                <h2>Ndikimi ynë në shifra</h2>
+                <div class="numbers">
+                    <div class="box"><strong id="statListings">0</strong><span class="muted">Materiale aktive</span></div>
+                    <div class="box"><strong id="statStudents">0</strong><span class="muted">Studentë të regjistruar</span></div>
+                    <div class="box"><strong id="statUniversities">0</strong><span class="muted">Universitete</span></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Pse lindi EduMarket?</h2>
+                <div class="three-cols">
+                    <div class="box">
+                        <h3>Kursim parash</h3>
+                        <p class="muted">Blini materiale me çmim më të ulët ose merrini falas nga kolegët.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Mbrojtje e mjedisit</h3>
+                        <p class="muted">Materialet ripërdoren në vend se të hidhen ose të harrohen.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Lidhje në kampus</h3>
+                        <p class="muted">Takoni studentë të tjerë dhe ndani përvojat për lëndët.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Ekipi ynë</h2>
+                <!-- TODO: vendosni emrat tuaj -->
+                <div class="team">
+                    <div class="box"><span class="avatar">S1</span><h4>Studenti 1</h4><p class="muted">Frontend</p></div>
+                    <div class="box"><span class="avatar">S2</span><h4>Studenti 2</h4><p class="muted">Backend</p></div>
+                    <div class="box"><span class="avatar">S3</span><h4>Studenti 3</h4><p class="muted">Databaza &amp; Dizajni</p></div>
+                    <div class="box"><span class="avatar">P</span><h4>Mentori</h4><p class="muted">Profesori i lëndës</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div>
+                    <h4>EduMarket</h4>
+                    <p>Platformë studentore për shitjen, shkëmbimin dhe dhurimin e materialeve mësimore në Kosovë.</p>
+                </div>
+                <div>
+                    <h4>Faqet</h4>
+                    <a href="home.html">Ballina</a>
+                    <a href="materials.html">Materialet</a>
+                    <a href="about.html">Rreth Nesh</a>
+                </div>
+                <div>
+                    <h4>Llogaria</h4>
+                    <a href="profile.html">Profili im</a>
+                    <a href="messages.html">Mesazhet</a>
+                    <a href="cart.html">Shporta</a>
+                </div>
+                <div>
+                    <h4>Kontakti</h4>
+                    <a href="contact.html">Na kontaktoni</a>
+                    <p>info@edumarket.com</p>
+                    <p>Prishtinë, Kosovë</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 EduMarket. Projekt për lëndën Dizajni i Sistemit të Softuerit.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
