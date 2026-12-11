@@ -260,3 +260,94 @@ img {
     font-size: 14px;
     margin: 8px 0;
 }
+
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.hero-search {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr auto;
+    gap: 10px;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+.hero-search input,
+.hero-search select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.stats {
+    display: flex;
+    gap: 36px;
+}
+
+.stats strong {
+    display: block;
+    font-size: 24px;
+}
+
+.steps {
+    background: #edf2ff;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.steps h3 {
+    margin-bottom: 14px;
+}
+
+.steps ol {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.three-cols .box p {
+    margin: 8px 0 16px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.categories a {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    color: var(--text);
+    text-align: center;
+}
+
+.categories a:hover {
+    border-color: var(--primary);
+    text-decoration: none;
+}
