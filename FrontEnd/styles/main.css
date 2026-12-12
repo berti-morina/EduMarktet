@@ -159,6 +159,7 @@ img {
     padding: 4px 10px;
     cursor: pointer;
 }
+
 .btn {
     display: inline-block;
     padding: 10px 16px;
@@ -261,6 +262,82 @@ img {
     margin: 8px 0;
 }
 
+main {
+    padding: 40px 0;
+}
+
+.page-title {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.section {
+    margin-top: 50px;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+}
+
+.badge-sale {
+    background: var(--sale);
+}
+
+.badge-exchange {
+    background: var(--exchange);
+}
+
+.badge-free {
+    background: var(--free);
+}
+
+.status {
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef0f4;
+}
+
+.status-active,
+.status-completed,
+.status-accepted {
+    background: #ebfbee;
+    color: var(--free);
+}
+
+.status-cancelled,
+.status-rejected,
+.status-closed {
+    background: #fff5f5;
+    color: #e03131;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 20px 0;
+}
 
 .hero {
     display: grid;
@@ -351,6 +428,7 @@ img {
     border-color: var(--primary);
     text-decoration: none;
 }
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
