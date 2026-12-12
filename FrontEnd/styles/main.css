@@ -649,6 +649,41 @@ footer {
 }
 
 
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+.summary-row.total {
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding-top: 14px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.note {
+    background: #edf2ff;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+
 .chat {
     display: grid;
     grid-template-columns: 280px 1fr;
