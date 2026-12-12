@@ -536,3 +536,36 @@ img {
 .action-box {
     margin-top: 20px;
 }
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 36px 0 20px;
+    margin-top: 40px;
+}
+
+.footer-cols {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.footer-cols h4 {
+    margin-bottom: 10px;
+}
+
+.footer-cols a,
+.footer-cols p {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 16px;
+}
