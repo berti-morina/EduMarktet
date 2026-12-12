@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="icon" href="../photo/icona.png" type="image/png">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <script src="../js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="logo"><img src="../photo/icona.png" alt="" class="logo-icon"> EduMarket</a>
+        <nav class="admin-links">
+            <a href="home.html">Ballina</a>
+            <a href="materials.html">Materialet</a>
+            <a href="dashboard.html" class="active">Studentët</a>
+            <a href="admin.html">Kategoritë, Universitetet &amp; Shpalljet</a>
+            <a href="messages.html">Mesazhet</a>
+            <button id="logoutButton">Dil</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-header">
+            <div>
+                <h2>Students</h2>
+                <p>Manage all registered students.</p>
+            </div>
+
+            <span id="studentCount">0 students</span>
+        </section>
+
+        <p id="errorMessage"></p>
+        <p id="successMessage"></p>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Surname</th>
+                        <th>Email</th>
+                        <th>Telephone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentsTable">
+                    <tr>
+                        <td colspan="6">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="editSection" class="edit-section" hidden>
+            <h2>Edit Student</h2>
+
+            <form id="editForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-group">
+                    <label for="editName">Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editSurname">Surname</label>
+                    <input type="text" id="editSurname" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTelephone">Telephone Number</label>
+                    <input type="text" id="editTelephone" required>
+                </div>
+
+               
+                <div class="form-buttons">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </section>
+        
+        <section class="dashboard-header contact-header">
+            <div>
+                <h2>Mesazhet e kontaktit</h2>
+                <p>Mesazhet që studentët dërgojnë nga faqja Kontakti.</p>
+            </div>
+
+            <span id="contactCount">0 mesazhe</span>
+        </section>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Studenti</th>
+                        <th>Email</th>
+                        <th>Mesazhi</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="contactTable">
+                    <tr>
+                        <td colspan="5">Loading messages...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="replySection" class="edit-section" hidden>
+            <h2>Kthe përgjigje</h2>
+
+            <form id="replyForm">
+                <input type="hidden" id="replyTo">
+
+                <div class="form-group">
+                    <label for="replyContent" id="replyLabel">Përgjigja</label>
+                    <textarea id="replyContent" rows="5" required></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit">Dërgo</button>
+                    <button type="button" id="cancelReply">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
