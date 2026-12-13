@@ -772,6 +772,7 @@ footer {
     border-radius: 8px;
 }
 
+
 .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -840,4 +841,59 @@ footer {
     padding-left: 20px;
     font-size: 14px;
     margin-bottom: 10px;
+}
+
+
+.about-text p {
+    margin-bottom: 12px;
+}
+
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.numbers strong {
+    display: block;
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.team .box {
+    text-align: center;
+}
+
+.team .avatar {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+}
+
+.faq details {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.faq summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+    font-size: 14px;
 }
