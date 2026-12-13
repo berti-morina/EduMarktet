@@ -51,6 +51,8 @@ img {
     display: none !important;
 }
 
+
+
 .navbar {
     background: white;
     border-bottom: 1px solid var(--border);
@@ -160,6 +162,8 @@ img {
     cursor: pointer;
 }
 
+
+
 .btn {
     display: inline-block;
     padding: 10px 16px;
@@ -262,6 +266,8 @@ img {
     margin: 8px 0;
 }
 
+
+
 main {
     padding: 40px 0;
 }
@@ -338,6 +344,8 @@ main {
     color: var(--muted);
     padding: 20px 0;
 }
+
+
 
 .hero {
     display: grid;
@@ -429,6 +437,8 @@ main {
     text-decoration: none;
 }
 
+
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -500,6 +510,8 @@ main {
     margin-top: auto;
 }
 
+
+
 .browse {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -563,6 +575,7 @@ main {
 }
 
 
+
 .detail {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -614,6 +627,9 @@ main {
 .action-box {
     margin-top: 20px;
 }
+
+
+
 footer {
     background: white;
     border-top: 1px solid var(--border);
@@ -649,6 +665,51 @@ footer {
 }
 
 
+
+.two-cols {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.type-options label {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.type-options input {
+    margin-right: 6px;
+}
+
+.type-options label:has(input:checked) {
+    border-color: var(--primary);
+    background: #edf2ff;
+}
+
+.tips ol {
+    padding-left: 20px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+
 .cart-item {
     display: flex;
     justify-content: space-between;
@@ -682,6 +743,7 @@ footer {
     font-size: 14px;
     margin-top: 14px;
 }
+
 
 
 .chat {
@@ -773,6 +835,7 @@ footer {
 }
 
 
+
 .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -844,6 +907,7 @@ footer {
 }
 
 
+
 .about-text p {
     margin-bottom: 12px;
 }
@@ -897,6 +961,7 @@ footer {
     margin-bottom: 12px;
     font-size: 14px;
 }
+
 
 
 @media (max-width: 1000px) {
@@ -994,6 +1059,8 @@ footer {
 #preview {
     pointer-events: none;
 }
+
+
 
 .icon {
     width: 20px;
@@ -1096,4 +1163,41 @@ footer {
     background: #e03131;
     border: 2px solid white;
     border-radius: 999px;
+}
+
+
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: box-shadow 0.15s, filter 0.15s;
+}
+
+.btn:hover {
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(22, 27, 46, 0.08);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 20px rgba(59, 91, 219, 0.3);
+}
+
+.btn-free-solid {
+    background: var(--free);
+    color: white;
+}
+
+.btn-exchange-solid {
+    background: var(--exchange);
+    color: white;
+}
+
+.btn-free-solid:hover,
+.btn-exchange-solid:hover {
+    filter: brightness(1.08);
 }
