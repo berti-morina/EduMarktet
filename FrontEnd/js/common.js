@@ -1,13 +1,9 @@
-// Funksione te perbashketa per te gjitha faqet e EduMarket
-
 const API = "http://127.0.0.1:8000/presentation/Routes";
 
 let currentUser = null;
 
-// Shpalljet qe jane shfaqur ne faqe (per butonin "Shto ne shporte")
 const shownListings = {};
 
-// GET
 async function getData(url) {
     const response = await fetch(url, {
         credentials: "include"
@@ -22,7 +18,6 @@ async function getData(url) {
     return result.data;
 }
 
-// POST
 async function postData(url, data = {}) {
     const response = await fetch(url, {
         method: "POST",
@@ -42,7 +37,6 @@ async function postData(url, data = {}) {
     return result.data;
 }
 
-// Thirret ne fillim te cdo faqeje
 async function initPage() {
     document.getElementById("menuToggle").addEventListener("click", () => {
         document.getElementById("navMenu").classList.toggle("open");
@@ -78,12 +72,10 @@ function showUserArea() {
     `;
 }
 
-// Nese faqja kerkon kyçje
 function redirectToLogin() {
     window.location.href = "Login.html";
 }
 
-// SHPORTA (ruhet ne localStorage)
 function getCart() {
     return JSON.parse(localStorage.getItem("cart") || "[]");
 }
@@ -126,7 +118,6 @@ function updateCartCount() {
     }
 }
 
-// Klikimi i butonave "Shto ne shporte" ne kartela
 document.addEventListener("click", event => {
     const button = event.target.closest(".add-to-cart");
 
@@ -135,7 +126,6 @@ document.addEventListener("click", event => {
     }
 });
 
-// NDIHMESE
 function esc(text) {
     const div = document.createElement("div");
     div.textContent = text ?? "";
@@ -172,7 +162,6 @@ function badgeText(listing) {
     return typeLabel(listing.listing_type);
 }
 
-// Foto e materialit ose nje kopertine e thjeshte me titull
 function coverHtml(listing) {
     if (listing.image) {
         return `<img src="${listing.image}" alt="${esc(listing.title)}">`;
@@ -180,7 +169,6 @@ function coverHtml(listing) {
     return `<div class="cover-placeholder">${esc(listing.title)}</div>`;
 }
 
-// Kartela e nje materiali (perdoret ne Ballina dhe Materialet)
 function listingCard(listing) {
     shownListings[listing.listing_id] = listing;
 
@@ -212,7 +200,6 @@ function listingCard(listing) {
     `;
 }
 
-// Mbush nje <select> me universitete ose kategori
 function fillSelect(select, items, idField, firstOption) {
     select.innerHTML = firstOption ? `<option value="">${firstOption}</option>` : "";
 
