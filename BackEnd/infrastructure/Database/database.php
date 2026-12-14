@@ -5,6 +5,8 @@ class Database
 {
     private static $connection = null;
 
+    private function __construct(){}
+
     public static function connect()
     {
         if (self::$connection === null) {
