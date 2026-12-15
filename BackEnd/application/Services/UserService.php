@@ -28,7 +28,7 @@ class UserService
             throw new Exception("Password must be at least 8 characters");
         }
 
-        // VALIDIMI ME REGEX (njesoj si ne script.js)
+       
         if (!preg_match('/^[A-Za-zËëÇç]{3,}$/u', $name)) {
             throw new Exception("Emri duhet të ketë të paktën 3 shkronja (vetëm shkronja).");
         }
@@ -85,7 +85,7 @@ public function loginUser($email, $password)
         throw new Exception("Email and password are required");
     }
 
-    // VALIDIMI I EMAIL-IT
+ 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new Exception("Ju lutem shkruani një email valid.");
     }
