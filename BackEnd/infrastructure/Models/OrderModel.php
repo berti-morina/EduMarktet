@@ -96,7 +96,6 @@ class OrderModel
         $stmt = $this->db->prepare("UPDATE orders SET status = ? WHERE order_id = ?");
         $stmt->execute([$status, $orderId]);
 
-        // shpalljet: e perfunduar -> closed, e anuluar -> active perseri
         $listingStatus = $status === "completed" ? "closed" : "active";
 
         $stmt = $this->db->prepare("UPDATE listings SET status = ?

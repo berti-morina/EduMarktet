@@ -50,7 +50,6 @@ class ExchangeRequestModel
         return $row ?: null;
     }
 
-    // Kerkesat qe i ka marre pronari i shpalljes
     public function findReceived($userId)
     {
         $stmt = $this->db->prepare($this->select . " WHERE l.user_id = ? ORDER BY er.request_id DESC");
@@ -59,7 +58,6 @@ class ExchangeRequestModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Kerkesat qe i ka derguar useri
     public function findSent($userId)
     {
         $stmt = $this->db->prepare($this->select . " WHERE er.user_id = ? ORDER BY er.request_id DESC");

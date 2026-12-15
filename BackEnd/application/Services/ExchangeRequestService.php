@@ -35,7 +35,6 @@ class ExchangeRequestService
 
         $today = date("Y-m-d");
 
-        // Materiali qe ofrohet ne kerkese (i zoteruar nga studenti)
         $material = new Material(
             $userId,
             null,

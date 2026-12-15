@@ -34,7 +34,6 @@ class SeedData
             $stmt->execute($category);
         }
 
-        // Admin default (vetem nese nuk ekziston asnje admin)
         $admin = $db->query("SELECT user_id FROM users WHERE role = 'admin' LIMIT 1")->fetch();
 
         if (!$admin) {

@@ -72,7 +72,6 @@ class ListingService
 
         $today = date("Y-m-d");
 
-        // 1. Materiali qe e zoteron studenti
         $material = new Material(
             $userId,
             !empty($data["category_id"]) ? $data["category_id"] : null,
