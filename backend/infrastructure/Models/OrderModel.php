@@ -13,7 +13,6 @@ class OrderModel
         $this->db = Database::connect();
     }
 
-    // Porosia ruhet bashke me artikujt e saj
     public function create(Order $order, $items)
     {
         $this->db->beginTransaction();
@@ -67,7 +66,6 @@ class OrderModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Porosite qe i ka bere bleresi
     public function findByBuyer($userId)
     {
         $stmt = $this->db->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY order_id DESC");
@@ -76,7 +74,6 @@ class OrderModel
         return $this->withItems($stmt->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    // Porosite qe permbajne shpalljet e ketij shitesi
     public function findBySeller($userId)
     {
         $sql = "SELECT DISTINCT o.*, u.name AS buyer_name, u.surname AS buyer_surname,
