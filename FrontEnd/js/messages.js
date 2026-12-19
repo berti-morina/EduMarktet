@@ -103,7 +103,7 @@ function showMessages() {
 
     chatMessages.innerHTML = thread.map(message => `
         <div class="message ${message.sender_id == currentUser.user_id ? "mine" : ""}">
-            ${esc(message.content)}
+            <p class="message-text">${esc(message.content)}</p>
             <small>${message.sent_date} ${message.sent_time.substring(0, 5)}</small>
         </div>
     `).join("");

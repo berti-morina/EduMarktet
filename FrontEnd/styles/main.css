@@ -790,7 +790,7 @@ footer {
 
 .chat-messages {
     flex: 1;
-    padding: 18px;
+    padding: 10px;
     overflow-y: auto;
     max-height: 420px;
     display: flex;
@@ -804,8 +804,14 @@ footer {
     border-radius: 12px;
     background: #eef0f4;
     font-size: 14px;
-    white-space: pre-wrap;
+    /* white-space: pre-wrap; */
 }
+
+.message-text {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+} 
 
 .message.mine {
     align-self: flex-end;
